@@ -29,7 +29,7 @@ CMAKE_DIR=/usr
 ZLIB_DIR_LIB=/usr/lib/x86_64-linux-gnu
 ZLIB_DIR_INC=/usr/include
 
-PETSC_SOURCE_DIR=${PWD}/petsc
+PETSC_SOURCE_DIR=${PWD}
 INSTALL_DIR=$PACKAGE_ROOT/petsc-x-noopt
 PETSC_ARCH=arch-linux-noopt
 ## so run this shell script under petsc source direcotry
