@@ -2,6 +2,71 @@
 
 &nbsp;
 
+
+## PETSC building
+
+```
+#!/bin/sh -v
+
+# usage: copy this script to where petsc cloned or source directory, and run it there.
+
+PATH=/usr/local/bin:/usr/bin:/bin
+
+PACKAGE_ROOT=/usr/local/
+HDF5_CURRENT=hdf5-1.10-parallel
+NC4_CURRENT=netcdf-4.x-hdf5-parallel
+
+MPI_DIR=/usr/
+HDF5_DIR=$PACKAGE_ROOT/$HDF5_CURRENT
+NC4_DIR=$PACKAGE_ROOT/$NC4_CURRENT
+
+echo $MPI_DIR
+echo $HDF5_DIR
+
+
+BLASLAPACK_LIB_DIR=/usr/lib/x86_64-linux-gnu
+CMAKE_DIR=/usr
+ZLIB_DIR_LIB=/usr/lib/x86_64-linux-gnu
+ZLIB_DIR_INC=/usr/include
+
+PETSC_SOURCE_DIR=${PWD}/petsc
+INSTALL_DIR=$PACKAGE_ROOT/petsc-x-noopt
+PETSC_ARCH=arch-linux-noopt
+## so run this shell script under petsc source direcotry
+cd ./
+
+./configure \
+           --prefix=$INSTALL_DIR \
+           --with-clean=1 --with-c2html=0 --with-x=0 \
+           --with-ssl=0 --with-debugging=0 --with-valgrind=0 \
+           --with--cxx-dialect=C++11 \
+           --with-shared-libraries=1 --with-debugging=0 --with-precision=double \
+           --with-index-size=32 --with-memalign=16 --with-64-bit-indices=0 \
+           --with-mpi-dir=$MPI_DIR --known-mpi-shared-libraries=0 --with-mpi=1 \
+           --with-blas-lapack-dir=$BLASLAPACK_LIB_DIR \
+           --with-zlib-lib=$ZLIB_DIR_LIB/libz.so --with-zlib-include=$ZLIB_DIR_INC \
+           --with-cmake-dir=$CMAKE_DIR \
+           --with-hdf5-dir=$HDF5_DIR \
+           --download-sowing=yes \
+           --download-metis=yes \
+           --download-parmetis=yes \
+           --download-mumps=yes \
+           --download-scalapack=yes \
+           --download-superlu=yes \
+           --download-supperlu-dist=yes \
+           --download-hypre=yes \
+           LIBS=" -L$ZLIB_DIR_LIB -lz -lm" \
+           PETSC_DIR=$PETSC_SOURCE_DIR \
+           PETSC_ARCH=$PETSC_ARCH \
+           COPTFLAGS=" -fPIC -O0 " \
+           FCOPTFLAGS="-fPIC -O0 " \
+           CXXOPTFLAGS=" -fPIC -O0 " \
+           FOPTFLAGS=" -O0 "
+
+```
+
+
+
 ## Reference of Coupling PFLOTRAN into ELM (for developers)
 
 (COMING)
