@@ -5,6 +5,8 @@
 
 ## PETSC building
 
+### configuring PETSc 
+
 ```
 #!/bin/sh -v
 
@@ -64,6 +66,27 @@ cd ./
            FOPTFLAGS=" -O0 "
 
 ```
+
+### building PETSc
+When above 'configure' step is done successfully, it will be showing a line like: ``` make PETSC_DIR= ............ all```. Then copy this command line and paste to run it. 
+
+### installing PETSc
+If no error occurs in building above, it will again be showing a line like: ``` make PETSC_DIR= ....... install```. Following that hint, copy the command line and paste to run it. The PETSc will be installed in directory: ```/usr/local/petsc-x-noopt/```, which is PETSC_DIR pointed to.
+
+**NOTE:**
+
+Since some time in 2021, PETSc installation would not include hdf5-fortran by default. And hdf5-fortran is the default i/o libraries for PFLOTRAN, we MUST manually add two libraries into PETSc variables, like following:
+
+```
+vi /usr/local/petsc-x-noopt/lib/petsc/conf/petscvariables 
+```
+OR, likely, ```sudo vi /usr/local/petsc-x-noopt/lib/petsc/conf/petscvariables```
+
+After open that text file, insert two hdf5 fortran libraries in 3 lines, in which ' -lhdf5_hl -lhdf5' are contained, so that it becomes ``` -lhdf5hl_fortran -lhdf5_fortran -lhdf5_hl -lhdf5```. Those 3 lines are headered by 'HDF5_LIB = ', 'PETSC_EXTERNAL_LIB_BASIC =', 'PETSC_WITH_EXTERNAL_LIB = ', respectively.  NOTE: depending upon your hdf5 version, ' -lhdf5hl_fortran' should be ` -lhdf5_hl_fortran`.
+
+
+
+ 
 
 
 
