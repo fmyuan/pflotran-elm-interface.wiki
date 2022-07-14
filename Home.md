@@ -7,6 +7,8 @@
 
 ### configuring PETSc 
 
+The following configuring scripts are assuming: hdf5, netcdf, and after-installing of petsc are installed at /usr/local/; cmake, zlib, mpi are under /usr/. If not in your system, please modify accordingly. 
+
 ```
 #!/bin/sh -v
 
