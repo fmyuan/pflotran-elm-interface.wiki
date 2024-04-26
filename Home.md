@@ -3,9 +3,9 @@
 &nbsp;
 
 
-## PETSC building
+## PETSC building (updated on 2024-04-26, especially for Apple M3 chip, Mac OS Sonoma 14.4.1)
 
-### configuring PETSc 
+### configuring PETSc - GENERAL
 
 The following configuring scripts are assuming: hdf5, netcdf, and after-installing of petsc are installed at /usr/local/; cmake, zlib, mpi are under /usr/. If not in your system, please modify accordingly. 
 
@@ -88,6 +88,73 @@ After open that text file, insert two hdf5 fortran libraries in 3 lines, in whic
 
 
 
+### Special notes on Apple M3 Chip, Mac OS Sonoma 14.4.1.
+If with openmpi, built from gcc. There is a linker error with mpifort (mpif90), i.e. fortran wrapper. So the scripts (zsh) is as following:
+
+#!/bin/zsh -v 
+# usage: copy this script to where petsc cloned or source directory, and run it there. 
+ 
+PACKAGE_ROOT=/usr/local/gcc-x/openmpi-x-gcc 
+HDF5_CURRENT=hdf5-1.12-parallel 
+NC4_CURRENT=netcdf-4.x-hdf5-parallel 
+ 
+MPI_DIR=$PACKAGE_ROOT/openmpi-4.x 
+HDF5_DIR=$PACKAGE_ROOT/$HDF5_CURRENT 
+NC4_DIR=$PACKAGE_ROOT/$NC4_CURRENT 
+ 
+echo $MPI_DIR 
+echo $HDF5_DIR 
+ 
+BLASLAPACK_LIB_DIR=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr 
+CMAKE_DIR=/Applications/CMake.app/Contents 
+ 
+#petsc requires zlib-1.3 
+#ZLIB_DIR=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr 
+#ZLIB_DIR_LIB=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib 
+#ZLIB_DIR_INC=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include 
+ 
+PETSC_SOURCE_DIR=${PWD} 
+INSTALL_DIR=$PACKAGE_ROOT/petsc-x-noopt 
+PETSC_ARCH=aarch64-apple-darwin-x 
+ 
+## so run this shell script under petsc source direcotry 
+cd ./ 
+ 
+./configure \ 
+           --prefix=$INSTALL_DIR \ 
+           --with-clean=0 --with-c2html=0 --with-x=0 \ 
+           --with-ssl=0 --with-debugging=0 --with-valgrind=0 \ 
+           --with--cxx-dialect=C++17 \ 
+           --with-shared-libraries=1 --with-debugging=0 --with-precision=double \ 
+           --with-memalign=32 --with-64-bit-indices=0 \ 
+           --with-mpi-dir=$MPI_DIR --known-mpi-shared-libraries=0 --with-mpi=1 \ 
+           --with-blaslapack-dir=$BLASLAPACK_LIB_DIR \ 
+           --with-cmake-dir=$CMAKE_DIR \ 
+           --with-hdf5-dir=$HDF5_DIR \ 
+           --packages-download-dir=/Users/f9y/devtools \ 
+           --download-zlib=yes \ 
+           --download-sowing=yes \ 
+           --download-metis=yes \ 
+           --download-parmetis=yes \ 
+           --download-mumps=/Users/f9y/devtools/MUMPS_5.6.2.tar.gz \ 
+           --download-scalapack=yes \ 
+           --download-superlu=yes \ 
+           --download-supperlu-dist=yes \ 
+           --download-hypre=yes \ 
+           PETSC_DIR=$PETSC_SOURCE_DIR \ 
+           PETSC_ARCH=$PETSC_ARCH \ 
+           CPPFLAGS=" -I/$MPI_DIR/include" \ 
+           COPTFLAGS=" -fPIC -O0 -I$MPI_DIR/include" \ 
+           FCOPTFLAGS="-fPIC -O0 -I$MPI_DIR/include" \ 
+           CXXOPTFLAGS=" -fPIC -O0 -I$MPI_DIR/include" \ 
+           FOPTFLAGS=" -fPIC -O0 -I$MPI_DIR/include " \ 
+           LDFLAGS=" -Wl,-ld_classic -L$MPI_DIR/lib" 
+ 
+ 
+ 
+NOTE: that LDFLAGS –Wl,-ld_classic is a must for openmpi working on Apple arm64. 
+ 
+ 
  
 
 
@@ -241,4 +308,4 @@ endif()
 
 &nbsp;
 
-***UPDATED*: 2020-03-26**
+***UPDATED*: 2024-04-26**
