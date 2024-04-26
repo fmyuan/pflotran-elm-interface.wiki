@@ -155,7 +155,7 @@ cd ./
  
 NOTE: (1) that LDFLAGS ` "–Wl,-ld_classic" ` is a must for openmpi working on Apple arm64. 
  
-      (2) when building PFLOTRAN with this PETSc, need to add into its `makefile` a line like the following:
+(2) when building PFLOTRAN with this PETSc, need to add into its `makefile` a line like the following:
 ```
 MYFLAGS += ${FC_DEFINE_FLAG}PETSC_HAVE_FORTRAN_GET_COMMAND_ARGUMENT
 ```  
