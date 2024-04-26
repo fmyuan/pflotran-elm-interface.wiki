@@ -91,6 +91,7 @@ After open that text file, insert two hdf5 fortran libraries in 3 lines, in whic
 ### Special notes on Apple M3 Chip, Mac OS Sonoma 14.4.1.
 If with openmpi, built from gcc. There is a linker error with mpifort (mpif90), i.e. fortran wrapper. So the scripts (zsh) is as following:
 
+```
 #!/bin/zsh -v 
 # usage: copy this script to where petsc cloned or source directory, and run it there. 
  
@@ -121,7 +122,7 @@ PETSC_ARCH=aarch64-apple-darwin-x
 cd ./ 
  
 ./configure \ 
-           --prefix=$INSTALL_DIR \ 
+           --prefix=$INSTALL_DIR \
            --with-clean=0 --with-c2html=0 --with-x=0 \ 
            --with-ssl=0 --with-debugging=0 --with-valgrind=0 \ 
            --with--cxx-dialect=C++17 \ 
@@ -150,11 +151,14 @@ cd ./
            FOPTFLAGS=" -fPIC -O0 -I$MPI_DIR/include " \ 
            LDFLAGS=" -Wl,-ld_classic -L$MPI_DIR/lib" 
  
+ ```
  
+NOTE: (1) that LDFLAGS ` "–Wl,-ld_classic" ` is a must for openmpi working on Apple arm64. 
  
-NOTE: that LDFLAGS –Wl,-ld_classic is a must for openmpi working on Apple arm64. 
- 
- 
+      (2) when building PFLOTRAN with this PETSc, need to add into its `makefile` a line like the following:
+```
+MYFLAGS += ${FC_DEFINE_FLAG}PETSC_HAVE_FORTRAN_GET_COMMAND_ARGUMENT
+```  
  
 
 
